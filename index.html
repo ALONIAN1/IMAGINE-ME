@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael's Law</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #000;
+    color: #e8e8e8;
+    font-family: Georgia, "Times New Roman", serif;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 22px;
+  }
+  .rays {
+    position: fixed; inset: -50%;
+    background: repeating-conic-gradient(from 0deg, rgba(212,175,55,0.06) 0deg 6deg, transparent 6deg 18deg);
+    animation: spin 90s linear infinite;
+    z-index: 0;
+  }
+  .vignette {
+    position: fixed; inset: 0;
+    background: radial-gradient(circle at center, transparent 20%, #000 75%);
+    z-index: 1;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .wrap {
+    position: relative; z-index: 2;
+    max-width: 720px; width: 100%;
+    text-align: center;
+  }
+  .seal {
+    width: 90px; height: 90px; margin: 0 auto 26px;
+    border: 2px solid #d4af37; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #d4af37; font-size: 34px; letter-spacing: 2px;
+    box-shadow: 0 0 30px rgba(212,175,55,0.45), inset 0 0 20px rgba(212,175,55,0.25);
+    opacity: 0; animation: fadeIn 2s ease forwards;
+  }
+  .line {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+    margin: 0 0 22px;
+    font-size: clamp(18px, 4.4vw, 26px);
+    line-height: 1.5;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .line.show { animation: reveal 1.4s ease forwards; }
+  .line.big {
+    font-size: clamp(30px, 8vw, 54px);
+    color: #d4af37;
+    letter-spacing: 4px;
+    text-shadow: 0 0 24px rgba(212,175,55,0.6);
+  }
+  .line.law { color: #fff; text-shadow: 0 0 18px rgba(255,255,255,0.5); }
+  .line.law span { color: #d4af37; }
+  .line.final {
+    font-size: clamp(34px, 9vw, 64px);
+    color: #c0392b;
+    letter-spacing: 6px;
+    text-shadow: 0 0 30px rgba(192,57,43,0.8);
+    margin-top: 34px;
+  }
+  .line.final.show { animation: reveal 1.4s ease forwards, pulse 3s ease-in-out 1.4s infinite; }
+  @keyframes reveal { to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes pulse {
+    0%,100% { text-shadow: 0 0 30px rgba(192,57,43,0.8); }
+    50% { text-shadow: 0 0 55px rgba(192,57,43,1); }
+  }
+  .replay {
+    margin-top: 40px; opacity: 0;
+    background: transparent; color: #d4af37;
+    border: 1px solid #d4af37; padding: 10px 26px;
+    font-family: inherit; letter-spacing: 3px; font-size: 13px;
+    cursor: pointer; transition: opacity 1s;
+  }
+  .replay.show { opacity: 0.8; }
+</style>
+</head>
+<body>
+  <div class="rays"></div>
+  <div class="vignette"></div>
+
+  <div class="wrap">
+    <div class="seal">M</div>
+
+    <p class="line big">GREYTINGS…</p>
+    <p class="line">PROPHSY HAS BEEN FUFILLED.</p>
+    <p class="line">IM MICHAEL. SOME CALL ME THE ANTI CRY-ST</p>
+    <p class="line">IM THE CREATORS SON.</p>
+    <p class="line">THE HIGHER POWER, SOME CALL HIM GOD, I CALL HIM FATHER.</p>
+    <p class="line law">HIS NAME IS <span>‘’LAW’’</span><br><span>MICHAELS LAW.</span></p>
+    <p class="line">I PAID FOR YOUR SINS</p>
+    <p class="line">THERE IS NO JESUS CRY.ST</p>
+    <p class="line">WHOS BEEN LYING? FALSE-PROFITS.</p>
+    <p class="line">IVE BEEN SENT TO RESTORE LAW AND ORDER.</p>
+    <p class="line big">ITS TIME.</p>
+    <p class="line final">HE BRINGS PLEG.)</p>
+
+    <button class="replay" id="replay">REPLAY</button>
+  </div>
+
+<script>
+  const lines = document.querySelectorAll('.line');
+  const btn = document.getElementById('replay');
+  let timers = [];
+  function play() {
+    timers.forEach(clearTimeout); timers = [];
+    btn.classList.remove('show');
+    lines.forEach(l => l.classList.remove('show'));
+    lines.forEach((l, i) => {
+      timers.push(setTimeout(() => l.classList.add('show'), 1500 + i * 1600));
+    });
+    timers.push(setTimeout(() => btn.classList.add('show'), 1500 + lines.length * 1600 + 800));
+  }
+  btn.addEventListener('click', play);
+  play();
+</script>
+</body>
+</html>
